@@ -1,11 +1,70 @@
 {
-  "music.battle": { "sounds": [ { "name": "apcs:music/battle", "stream": true } ] },
-  "sfx.laser_ap": { "sounds": [ "apcs:sfx/laser_ap" ] },
-  "sfx.laser_en": { "sounds": [ "apcs:sfx/laser_en" ] },
-  "sfx.turbolaser": { "sounds": [ { "name": "apcs:sfx/turbolaser", "attenuation_distance": 96 } ] },
-  "sfx.explosion_big": { "sounds": [ { "name": "apcs:sfx/explosion_big", "attenuation_distance": 160 } ] },
-  "sfx.explosion_small": { "sounds": [ { "name": "apcs:sfx/explosion_small", "attenuation_distance": 64 } ] },
-  "sfx.flak": { "sounds": [ { "name": "apcs:sfx/flak", "attenuation_distance": 64 } ] },
-  "sfx.flyby": { "sounds": [ "apcs:sfx/flyby" ] },
-  "sfx.engine": { "sounds": [ "apcs:sfx/engine" ] }
+  "music.battle": {
+    "sounds": [
+      {
+        "name": "apcs:music/battle",
+        "stream": true
+      }
+    ]
+  },
+  "sfx.laser_ap": {
+    "sounds": [
+      "apcs:sfx/laser_ap"
+    ]
+  },
+  "sfx.laser_en": {
+    "sounds": [
+      "apcs:sfx/laser_en"
+    ]
+  },
+  "sfx.turbolaser": {
+    "sounds": [
+      {
+        "name": "apcs:sfx/turbolaser",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "sfx.explosion_big": {
+    "sounds": [
+      {
+        "name": "apcs:sfx/explosion_big",
+        "attenuation_distance": 160
+      }
+    ]
+  },
+  "sfx.explosion_small": {
+    "sounds": [
+      {
+        "name": "apcs:sfx/explosion_small",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "sfx.flak": {
+    "sounds": [
+      {
+        "name": "apcs:sfx/flak",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "sfx.flyby": {
+    "sounds": [
+      "apcs:sfx/flyby"
+    ]
+  },
+  "sfx.engine": {
+    "sounds": [
+      "apcs:sfx/engine"
+    ]
+  },
+  "music.lament": {
+    "sounds": [
+      {
+        "name": "apcs:music/lament",
+        "stream": true
+      }
+    ]
+  }
 }
