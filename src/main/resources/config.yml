@@ -13,3 +13,10 @@ resource-pack:
   # Set to true if your server.properties already sends a pack that contains these files,
   # so the plugin won't send it again.
   already-sent-by-server: false
+
+# /start2 (space battle). Needs the resource pack.
+space:
+  # Your own head sits in the cockpit. If your face points backwards, set this to true.
+  flip-pilot-head: false
+  # Height of your head above the cockpit floor (blocks). Lower it if your head pokes out of the glass.
+  pilot-head-height: 0.27

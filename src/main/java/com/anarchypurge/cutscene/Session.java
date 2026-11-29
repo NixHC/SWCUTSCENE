@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.Random;
 
 /** One playback of the cutscene for one player. All timings are in ticks (20 per second). */
-public final class Session {
+public final class Session implements Scene {
     public static final int END = 880;
 
     // ---- Warden arm poses (x, y, z degrees), solved so the blade points where we want ----
@@ -83,12 +83,14 @@ public final class Session {
 
     public CutscenePlugin plugin() { return plugin; }
     public World world() { return w; }
-    public int slot() { return slot; }
+    @Override public int slot() { return slot; }
+    @Override public Player player() { return player; }
 
     /** Set-relative coordinates (x across, y up from the floor, z along the hall) -> world. */
     private Vector at(double x, double y, double z) { return new Vector(set.ox + 0.5 + x, set.oy + y, set.oz + z); }
 
     // ======================================================================================
+    @Override
     public void start() {
         for (int[] c : set.chunks()) w.setChunkForceLoaded(c[0], c[1], true);
         plugin.purgeArea(set.ox, set.oz);
@@ -97,7 +99,7 @@ public final class Session {
         red = new RedLight(player, w);
 
         Vector camStart = at(0, 2.7, 22);
-        cam = new Cam(this, new Location(w, camStart.getX(), camStart.getY(), camStart.getZ(), 0, 8));
+        cam = new Cam(plugin, new Location(w, camStart.getX(), camStart.getY(), camStart.getZ(), 0, 8));
 
         // troopers
         double[][] sp = {{-0.75, 47.15, 0}, {0.8, 47.2, 0}, {-1.9, 42.6, 180}, {1.9, 42.4, 180}, {0.2, 41.2, 180}, {-1.9, 33.3, 180}, {1.9, 29.2, 180}};
@@ -669,6 +671,7 @@ public final class Session {
     }
 
     // ---------------------------------------------------------------- end
+    @Override
     public void end(boolean restore) {
         if (ended) return;
         ended = true;
@@ -689,6 +692,6 @@ public final class Session {
         }
         if (cam != null) cam.remove();
         for (int[] c : set.chunks()) w.setChunkForceLoaded(c[0], c[1], false);
-        plugin.sessionEnded(this, restore && player.isOnline());
+        plugin.sceneEnded(this, restore && player.isOnline());
     }
 }

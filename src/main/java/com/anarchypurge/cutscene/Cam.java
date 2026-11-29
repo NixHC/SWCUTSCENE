@@ -13,13 +13,13 @@ public final class Cam {
     private final java.util.Random rnd = new java.util.Random();
     public double shake = 0;
 
-    public Cam(Session s, Location at) {
+    public Cam(CutscenePlugin plugin, Location at) {
         World w = at.getWorld();
         ent = w.spawn(at, ItemDisplay.class, d -> {
             d.setPersistent(false);
             d.setTeleportDuration(SMOOTH);
             d.setViewRange(0.01f);
-            s.plugin().tag(d);
+            plugin.tag(d);
         });
     }
 
