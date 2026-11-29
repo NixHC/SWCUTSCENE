@@ -41,7 +41,7 @@ import java.util.Random;
  * hundreds of blocks big, and makes things that move with the camera (the cockpit) perfectly steady.
  */
 public final class SpaceSession implements Scene {
-    public static final int END = 2000;
+    public static final int END = 2070;
     private static final int RATE = 2;           // push transforms every 2 ticks, interpolated over 2
     private static final double DRIFT = 0.2;     // fleets move +z this many blocks per tick
     private static final float FIGHTER = 3.0f, ENEMY_FIGHTER = 2.6f, CAPITAL = 60f;
@@ -552,11 +552,11 @@ public final class SpaceSession implements Scene {
             }
             case 11 -> { // head-on toward the enemy flagship, dodging the barrage
                 int tt = t - 1220; k = tt / 140.0;
-                Vector3d h = new Vector3d(E1).add(-130 + 0.5 * tt, -6 + 6 * k, -40 + 0.5 * tt);
+                Vector3d h = new Vector3d(E1).add(-100 + 0.4 * tt, -6 + 6 * k, -50 + 0.5 * tt);
                 Vector3d hf = new Vector3d(E1).sub(h).normalize();
                 setHero(h, hf, tt > 60 && tt < 90 ? (tt - 60) / 30.0 * Math.PI * 2 : 0.15);
                 setWing(new Vector3d(h).add(-5, 3, -6), hf, tt > 70 && tt < 100 ? -(tt - 70) / 30.0 * Math.PI * 2 : -0.15);
-                cp = new Vector3d(E1).add(-160 + 0.3 * tt, -18, -60);
+                cp = new Vector3d(E1).add(-125 + 0.3 * tt, -18, -72);
                 look = lerp(new Vector3d(h), new Vector3d(E1), 0.35);
                 if (tt % 3 == 0) {
                     Vector3d from = e1.world((rnd.nextDouble() - 0.5) * 30, rnd.nextDouble() * 8, (rnd.nextDouble() - 0.5) * 120);
@@ -737,6 +737,7 @@ public final class SpaceSession implements Scene {
             b.free = false;
             b.o.visible = true;
             b.o.pos.set(from);
+            b.o.snapNext = true;
             b.vel.set(vel);
             b.life = life;
             b.onEnd = null;
@@ -769,6 +770,7 @@ public final class SpaceSession implements Scene {
         for (Boom b : booms) if (b.age > 60) { best = b; break; }
         if (best == null) { best = booms.get(0); for (Boom b : booms) if (b.age > best.age) best = b; }
         best.pos.set(at);
+        best.core.snapNext = best.mid.snapNext = best.out.snapNext = true;
         best.vel.set(vel == null ? new Vector3d() : vel);
         best.size = (float) size;
         best.age = 0;
@@ -794,6 +796,7 @@ public final class SpaceSession implements Scene {
             if (!p.kind.equals("debris") || p.age <= p.life) continue;
             p.age = 0; p.life = 50 + rnd.nextInt(30);
             p.o.pos.set(at);
+            p.o.snapNext = true;
             p.vel.set(baseVel).add((rnd.nextDouble() - 0.5) * 1.6, (rnd.nextDouble() - 0.5) * 1.6, (rnd.nextDouble() - 0.5) * 1.6);
             p.axis.set(rnd.nextDouble() - 0.5, rnd.nextDouble() - 0.5, rnd.nextDouble() - 0.5).normalize();
             p.spin = 0.1 + rnd.nextDouble() * 0.25;
@@ -807,7 +810,7 @@ public final class SpaceSession implements Scene {
         for (Piece p : pieces) {
             if (!p.kind.equals("flak") || p.age <= p.life) continue;
             p.age = 0; p.life = 12;
-            p.o.pos.set(at); p.vel.set(0, 0, DRIFT);
+            p.o.pos.set(at); p.o.snapNext = true; p.vel.set(0, 0, DRIFT);
             p.spin = 2.5 + rnd.nextDouble() * 3;
             p.o.scale = 0.01f;
             p.o.visible = true;
@@ -828,6 +831,7 @@ public final class SpaceSession implements Scene {
             p.age = 0; p.life = 14;
             p.o.pos.set(C).add(new Vector3d(dir).mul(30 + rnd.nextDouble() * 20)).add((rnd.nextDouble() - 0.5) * 18, (rnd.nextDouble() - 0.5) * 12, (rnd.nextDouble() - 0.5) * 18);
             p.vel.set(0, 0, 0);
+            p.o.snapNext = true;
             p.o.face(dir, 0);
             p.o.scale = 4f;
             p.o.visible = true;

@@ -1,4 +1,4 @@
-# APCutscene — "The Purge Warden"
+# APCutscene — "The Purge Warden" + "The Battle Above the Purge"
 
 A 45-second in-game cinematic for Paper 26.3. Type `/start` and watch:
 a squad of AP troopers trapped at a jammed blast door, the lights die, a crimson
@@ -9,8 +9,10 @@ display entities, the camera is a smooth spectator rig. Everything is built in i
 own void world (`apcutscene`), so your main world is never touched.
 
 ## Commands
-- `/start` — play the cutscene (permission `apcutscene.start`, default: op)
-- `/start stop` — skip it
+- `/start` — play the corridor cutscene (permission `apcutscene.start`, default: op)
+- `/start2` — play the space battle (needs the resource pack): original capital ships and fighters
+  over a night-side city planet, an original soundtrack, and *you* in the cockpit of the lead fighter
+- `/start stop` or `/start2 stop` — skip it
 - `/start reload` — reload config.yml (`apcutscene.admin`)
 
 ## Build (GitHub)
