@@ -27,7 +27,7 @@ tasks.processResources {
 }
 
 // Zips the resource pack folder next to the plugin jar.
-val packZip by tasks.registering(Zip::class) {
+val packZip = tasks.register<Zip>("packZip") {
     from("resourcepack")
     archiveFileName.set("apcutscene-pack.zip")
     destinationDirectory.set(layout.buildDirectory.dir("libs"))
