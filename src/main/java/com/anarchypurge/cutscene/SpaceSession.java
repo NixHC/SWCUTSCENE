@@ -853,7 +853,7 @@ public final class SpaceSession implements Scene {
     }
 
     private <T> void particle(Particle type, Location l, int count, double spread, T data) {
-        ParticleBuilder b = new ParticleBuilder(type).location(l).count(count).offset(spread, spread, spread).extra(0).receivers(player).force(true);
+        ParticleBuilder b = new ParticleBuilder(type).location(l).count(count).offset(spread, spread, spread).receivers(player).force(true);
         if (data != null) b.data(data);
         b.spawn();
     }
