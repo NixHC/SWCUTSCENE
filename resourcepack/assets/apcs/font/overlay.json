@@ -1,0 +1,55 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "apcs:font/black.png",
+   "height": 160,
+   "ascent": 77,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "apcs:font/vignette.png",
+   "height": 160,
+   "ascent": 77,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "apcs:font/red.png",
+   "height": 160,
+   "ascent": 77,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "apcs:font/white.png",
+   "height": 160,
+   "ascent": 77,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "apcs:font/haze.png",
+   "height": 160,
+   "ascent": 77,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "space",
+   "advances": {
+    "": 0
+   }
+  }
+ ]
+}

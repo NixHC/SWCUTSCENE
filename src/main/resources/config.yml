@@ -1,0 +1,15 @@
+# APCutscene - "The Purge Warden"
+#
+# The cutscene looks best with the resource pack (armor textures, blasters, cinematic black bars,
+# red light and smoke overlays). Upload apcutscene-pack.zip somewhere with a DIRECT download link
+# (for example minepack.fr), then paste the link and the SHA-1 below and run /start reload.
+resource-pack:
+  # true = use the resource pack look. false = vanilla armor/crossbows, no overlays.
+  enabled: true
+  # Direct download link to apcutscene-pack.zip. Leave empty to play without the pack.
+  url: ""
+  # SHA-1 of the zip (40 characters). Optional but recommended.
+  sha1: ""
+  # Set to true if your server.properties already sends a pack that contains these files,
+  # so the plugin won't send it again.
+  already-sent-by-server: false

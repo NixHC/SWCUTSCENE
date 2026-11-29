@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "humanoid": [ { "texture": "apcs:warden" } ],
+    "humanoid_leggings": [ { "texture": "apcs:warden" } ]
+  }
+}

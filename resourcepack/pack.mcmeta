@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "APCutscene - Purge Warden cutscene",
+    "min_format": [90, 0],
+    "max_format": 999
+  }
+}

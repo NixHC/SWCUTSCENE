@@ -1,0 +1,18 @@
+name: APCutscene
+version: '1.0.0'
+main: com.anarchypurge.cutscene.CutscenePlugin
+api-version: '26.3'
+description: The Purge Warden corridor cutscene. /start to watch it.
+author: NixHC
+commands:
+  start:
+    description: Play the Purge Warden cutscene (/start stop to skip)
+    usage: /start [stop]
+    permission: apcutscene.start
+permissions:
+  apcutscene.start:
+    description: Watch the cutscene
+    default: op
+  apcutscene.admin:
+    description: Reload the config
+    default: op
